@@ -23,4 +23,4 @@ AI-powered Telegram assistant built with Python and OpenAI.
 
 ```bash
 pip install -r requirements.txt
-python bot.py
+python main.py
