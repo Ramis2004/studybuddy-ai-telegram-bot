@@ -44,7 +44,7 @@ async def clear(message: types.Message):
     ]
     await message.answer("Memory reseted")
 
-#Оснавной обработчик
+#main message handler
 @dp.message()
 async def chat(message: types.Message):
     user_id = message.from_user.id
@@ -58,7 +58,7 @@ async def chat(message: types.Message):
         {"role": "system", "content": System_prompt}
     ]
 
-    #если нарисовать картинку
+    #image generation 
     if any(word in user_text.lower() for word in ["draw", "image", "нарисуй"]):
         await bot.send_chat_action(message.chat.id, "upload_photo")
 
@@ -112,7 +112,7 @@ async def chat(message: types.Message):
             traceback.print_exc()
             await message.answer(f"OpenAI error:\n{e}")
 
-#Старт
+#Start
 async def main():
     print("Bot started")
     await dp.start_polling(bot)
